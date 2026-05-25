@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Scorekeeper — A 7-Book Psychological Thriller Series</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      color: #E0DCD6;
+      line-height: 1.7;
+      background: #0A0A0A;
+    }
+    .container { max-width: 900px; margin: 0 auto; padding: 0 24px; }
+
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      align-items: center; text-align: center;
+      background: linear-gradient(180deg, #0A0A0A 0%, #1A1410 50%, #0A0A0A 100%);
+      padding: 40px 24px;
+      position: relative;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at center, rgba(80,30,20,0.1) 0%, transparent 70%);
+    }
+    .hero h1 { font-size: 3.5rem; font-weight: 400; letter-spacing: 2px; position: relative; }
+    .hero h1 em { font-style: italic; color: #8B3A2A; }
+    .hero .tagline {
+      font-size: 1.1rem; color: #8A7A72; margin-top: 16px;
+      letter-spacing: 3px; text-transform: uppercase; position: relative;
+    }
+    .hero .series-note {
+      font-size: 0.85rem; color: #5A4A42; margin-top: 8px; position: relative;
+    }
+
+    .intro {
+      padding: 80px 0; text-align: center;
+      border-top: 1px solid #1A1410;
+    }
+    .intro p { max-width: 650px; margin: 0 auto; color: #B0A8A0; font-size: 1.05rem; }
+    .intro .pull-quote {
+      font-size: 1.3rem; font-style: italic; color: #8B3A2A;
+      max-width: 500px; margin: 32px auto;
+    }
+
+    .books-section {
+      padding: 60px 0;
+      border-top: 1px solid #1A1410;
+    }
+    .books-section h2 { text-align: center; font-size: 2rem; font-weight: 400; margin-bottom: 48px; }
+    .book-row {
+      display: flex; gap: 24px; margin-bottom: 32px;
+      padding: 24px; background: #0F0F0F; border: 1px solid #1A1410;
+      border-radius: 4px; align-items: flex-start;
+    }
+    .book-row .num {
+      font-size: 2.5rem; color: #8B3A2A; font-weight: 700;
+      min-width: 50px; line-height: 1;
+    }
+    .book-row .info h3 { font-size: 1.2rem; font-weight: 400; color: #E0DCD6; }
+    .book-row .info p { font-size: 0.9rem; color: #8A7A72; margin-top: 4px; }
+    .book-row .info a {
+      display: inline-block; margin-top: 8px; color: #8B3A2A;
+      text-decoration: none; font-size: 0.85rem;
+      border: 1px solid #8B3A2A; padding: 6px 16px; border-radius: 3px;
+      transition: all 0.2s;
+    }
+    .book-row .info a:hover { background: #8B3A2A; color: #FFF; }
+
+    .series-art {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 8px;
+      padding: 40px 0;
+    }
+    .series-art img { width: 100%; aspect-ratio: 2/3; object-fit: cover; border-radius: 2px; }
+
+    .lead-section {
+      padding: 80px 0;
+      background: #1A1410;
+      text-align: center;
+    }
+    .lead-section h2 { font-size: 1.5rem; font-weight: 400; margin-bottom: 12px; }
+    .lead-section p { color: #8A7A72; margin-bottom: 28px; font-size: 0.95rem; }
+    .lead-form { max-width: 400px; margin: 0 auto; }
+    .lead-form input {
+      width: 100%; padding: 14px; margin-bottom: 12px;
+      border: 1px solid #2A2420; border-radius: 3px;
+      font-size: 0.95rem; background: #0A0A0A; color: #E0DCD6;
+      font-family: inherit;
+    }
+    .lead-form input::placeholder { color: #4A3A32; }
+    .lead-form button {
+      width: 100%; padding: 14px; border: none; border-radius: 3px;
+      background: #8B3A2A; color: #FFF; font-size: 1rem;
+      font-weight: 400; cursor: pointer; transition: background 0.2s;
+      font-family: inherit;
+    }
+    .lead-form button:hover { background: #6A2A1A; }
+    .lead-form button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .success-msg { display: none; }
+    .success-msg h3 { color: #8B3A2A; }
+
+    .footer {
+      padding: 40px 0; text-align: center; color: #4A3A32;
+      font-size: 0.8rem; border-top: 1px solid #1A1410;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2.2rem; }
+      .series-art { grid-template-columns: repeat(4, 1fr); }
+      .book-row { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="container">
+    <h1>The <em>Scorekeeper</em></h1>
+    <p class="tagline">A 7-Book Psychological Thriller Series</p>
+    <p class="series-note">by Alex Rogers</p>
+  </div>
+</section>
+
+<section class="series-art">
+  <img src="https://raw.githubusercontent.com/myocjade511/maya-verve/main/covers/cover-01.jpg" alt="Book 1" onerror="this.style.display='none'" />
+  <img src="https://raw.githubusercontent.com/myocjade511/maya-verve/main/covers/cover-02.jpg" alt="Book 2" onerror="this.style.display='none'" />
+  <img src="https://raw.githubusercontent.com/myocjade511/maya-verve/main/covers/cover-03.jpg" alt="Book 3" onerror="this.style.display='none'" />
+  <img src="https://raw.githubusercontent.com/myocjade511/maya-verve/main/covers/cover-04.jpg" alt="Book 4" onerror="this.style.display='none'" />
+  <img src="https://raw.githubusercontent.com/myocjade511/maya-verve/main/covers/cover-05.jpg" alt="Book 5" onerror="this.style.display='none'" />
+  <img src="https://raw.githubusercontent.com/myocjade511/maya-verve/main/covers/cover-06.jpg" alt="Book 6" onerror="this.style.display='none'" />
+  <img src="https://raw.githubusercontent.com/myocjade511/maya-verve/main/covers/cover-07.jpg" alt="Book 7" onerror="this.style.display='none'" />
+</section>
+
+<section class="intro">
+  <div class="container">
+    <p>Every house has rules. Every mirror shows what you deserve. Every photograph captures the same moment — over and over — until you understand.</p>
+    <p class="pull-quote">"Start with Book 1. Try to stop at Book 7."</p>
+  </div>
+</section>
+
+<section class="books-section" id="books">
+  <div class="container">
+    <h2>The Series</h2>
+
+    <div class="book-row">
+      <div class="num">1</div>
+      <div class="info">
+        <h3>The House That Keeps Score</h3>
+        <p>Every action has a price. Some houses remember yours.</p>
+        <a href="#" target="_blank">Buy on Amazon →</a>
+      </div>
+    </div>
+
+    <div class="book-row">
+      <div class="num">2</div>
+      <div class="info">
+        <h3>The Stairs That Count</h3>
+        <p>You have to count them. Every time. The rules are simple. The consequences are not.</p>
+        <a href="#" target="_blank">Buy on Amazon →</a>
+      </div>
+    </div>
+
+    <div class="book-row">
+      <div class="num">3</div>
+      <div class="info">
+        <h3>The Room at the End of the Hall</h3>
+        <p>The door has been open for a week. Nobody went in. Until tonight.</p>
+        <a href="#" target="_blank">Buy on Amazon →</a>
+      </div>
+    </div>
+
+    <div class="book-row">
+      <div class="num">4</div>
+      <div class="info">
+        <h3>The Mirror in the Basement</h3>
+        <p>Never look in the mirror after midnight. It shows what's coming. Not what is.</p>
+        <a href="#" target="_blank">Buy on Amazon →</a>
+      </div>
+    </div>
+
+    <div class="book-row">
+      <div class="num">5</div>
+      <div class="info">
+        <h3>The Gift She Couldn't Return</h3>
+        <p>Some gifts don't come with receipts. They come with rules.</p>
+        <a href="#" target="_blank">Buy on Amazon →</a>
+      </div>
+    </div>
+
+    <div class="book-row">
+      <div class="num">6</div>
+      <div class="info">
+        <h3>The Photographs That Change</h3>
+        <p>Forty-seven photos. Same frame. Same time. Completely different pictures.</p>
+        <a href="#" target="_blank">Buy on Amazon →</a>
+      </div>
+    </div>
+
+    <div class="book-row">
+      <div class="num">7</div>
+      <div class="info">
+        <h3>The Phone That Rings for the Dead</h3>
+        <p>3 AM. Every night. The voice on the other end has been dead for 20 years.</p>
+        <a href="#" target="_blank">Buy on Amazon →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lead-section" id="join">
+  <div class="container">
+    <h2>Get a Free Chapter from Book 1</h2>
+    <p>Plus exclusive content, early access to new releases, and reading recommendations.</p>
+
+    <div id="formContainer" class="lead-form">
+      <form id="leadForm">
+        <input type="text" id="name" placeholder="Your name" required />
+        <input type="email" id="email" placeholder="Your email" required />
+        <button type="submit" id="submitBtn">Send Me the Free Chapter</button>
+      </form>
+    </div>
+
+    <div id="successMsg" class="success-msg">
+      <h3>✅ Check your inbox</h3>
+      <p style="margin-top:8px;color:#8A7A72;">Your free chapter from <em>The House That Keeps Score</em> is on its way.</p>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <p>&copy; 2026 Alex Rogers. The Scorekeeper Series.</p>
+  </div>
+</footer>
+
+<script>
+document.getElementById('leadForm')?.addEventListener('submit', async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+
+  try {
+    const base = window.location.origin;
+    await fetch(base + '/api/lead', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: document.getElementById('name').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        company: 'TheScorekeeper-Series'
+      })
+    });
+  } catch (e) {}
+
+  document.getElementById('formContainer').style.display = 'none';
+  document.getElementById('successMsg').style.display = 'block';
+});
+</script>
+
+</body>
+</html>
